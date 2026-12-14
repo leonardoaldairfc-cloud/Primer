@@ -8,7 +8,7 @@ import json, os, re, subprocess, wave
 import numpy as np
 
 SR = 44100
-GAP = 0.35        # silence after each narration segment
+GAP = 0.25        # silence after each narration segment
 LEAD = 0.15       # silence before the voice starts in each scene
 TAIL = 1.2        # extra hold at the end of the video
 
@@ -47,7 +47,7 @@ def parse_show(show):
             pause = 0.30
         elif disp[-1] == ',':
             pause = 0.18
-        toks.append({'text': disp, 'bold': bold, 'w': weight, 'pause': pause})
+        toks.append({'text': disp, 'bold': bold, 'w': weight, 'pause': pause, 'n': len(spoken.split())})
     return toks
 
 
@@ -60,16 +60,29 @@ for s in segs:
     v0 = start + LEAD + a
     v1 = start + LEAD + b
     toks = parse_show(s['show'])
-    total = sum(k['w'] for k in toks) + sum(k['pause'] for k in toks[:-1]) * 8
-    span = v1 - v0
-    unit = span / total
-    cur = v0
-    for i, k in enumerate(toks):
-        dur = k['w'] * unit
-        words.append({'scene': s['id'], 'text': k['text'], 'bold': k['bold'],
-                      't0': round(cur, 3), 't1': round(cur + dur, 3)})
-        cur += dur + (k['pause'] * 8 * unit if i < len(toks) - 1 else 0)
-    end = start + LEAD + d + GAP
+    wf = f"tts/words_{s['id']:02d}.json"
+    if os.path.exists(wf):  # exact word timings from the TTS engine
+        bnd = json.load(open(wf))
+        if sum(k['n'] for k in toks) != len(bnd):
+            print('WARN word count mismatch scene', s['id'], sum(k['n'] for k in toks), len(bnd))
+        j = 0
+        for k in toks:
+            a_, b_ = bnd[min(j, len(bnd) - 1)], bnd[min(j + k['n'] - 1, len(bnd) - 1)]
+            words.append({'scene': s['id'], 'text': k['text'], 'bold': k['bold'],
+                          't0': round(start + LEAD + a_['s'], 3), 't1': round(start + LEAD + b_['e'], 3)})
+            j += k['n']
+    else:  # fallback: spread words over the audible span
+        total = sum(k['w'] for k in toks) + sum(k['pause'] for k in toks[:-1]) * 8
+        unit = (v1 - v0) / total
+        cur = v0
+        for i, k in enumerate(toks):
+            dur = k['w'] * unit
+            words.append({'scene': s['id'], 'text': k['text'], 'bold': k['bold'],
+                          't0': round(cur, 3), 't1': round(cur + dur, 3)})
+            cur += dur + (k['pause'] * 8 * unit if i < len(toks) - 1 else 0)
+    wf = f"tts/words_{s['id']:02d}.json"
+    spoken_end = json.load(open(wf))[-1]['e'] if os.path.exists(wf) else d
+    end = start + LEAD + spoken_end + GAP
     scenes.append({'id': s['id'], 'start': round(start, 3), 'end': round(end, 3),
                    'voice': round(start + LEAD, 3)})
     t = end
