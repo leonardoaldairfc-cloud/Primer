@@ -1,0 +1,18 @@
+{
+ "music": {"prog": [[50,53,57],[46,50,53],[43,46,50],[45,49,52]]},
+ "rain_scenes": [],
+ "cues": [
+  [1, null, 0.1, "thunder"], [1, "Jesús", 0, "whoosh"], [1, "sabía.", 0, "boom"],
+  [2, "fecha", 0, "ding"], [2, "mundo.", 0, "boom"],
+  [3, "Mateo", 0, "ding"], [3, "nadie", 0, "ding"], [3, "Padre.", 0, "ding"],
+  [4, "gente", 0, "whoosh"],
+  [5, "1844.", 0, "boom"], [5, "nada.", 0, "whoosh"],
+  [6, "Gran", 0, "boom"],
+  [7, "2011.", 0, "boom"], [7, "21", 0, "ding"], [7, "Tampoco.", 0, "boom"],
+  [8, "2012,", 0, "boom"], [8, "Nada.", 0, "boom"],
+  [9, "100", 0, "boom"], [9, "fallaron.", 0, "ding"],
+  [10, "guerras,", 0, "ding"], [10, "hambres,", 0, "ding"], [10, "terremotos,", 0, "thunder"], [10, "mundo.", 0, "ding"],
+  [11, "ladrón", 0, "whoosh"], [11, "fecha.", 0, "ding"], [11, "listos.", 0, "boom"],
+  [12, "responder.", 0, "ding"], [12, "parte", 0, "ding"]
+ ]
+}

@@ -1,11 +1,15 @@
 """Builds timeline.json (scene times, word-by-word captions) and the final audio mix.
 
-Usage: python build_timeline.py
-Inputs: narracion.json, tts/seg_XX.wav (one narration clip per scene)
-Outputs: timeline.json, audio/mix.wav
+Usage: python build_timeline.py <episode_dir>
+Inputs (in the episode dir): narracion.json, episode.json (music + sound cues), tts/seg_XX.wav
+Outputs (in the episode dir): timeline.json, audio/mix.wav
 """
 import json, os, re, subprocess, wave
 import numpy as np
+import sys
+
+os.chdir(sys.argv[1])
+EP = json.load(open('episode.json'))
 
 SR = 44100
 GAP = 0.25        # silence after each narration segment
@@ -170,7 +174,7 @@ def hz(m):
     return 440 * 2 ** ((m - 69) / 12)
 
 
-prog = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]  # Am F C G
+prog = EP['music']['prog']  # list of chords (MIDI notes)
 music = np.zeros(N, dtype=np.float32)
 bar = 4.0
 k = 0
@@ -243,19 +247,7 @@ def wt(sc, txt):
     raise KeyError((sc, txt))
 
 
-cues = [  # (scene, word or None, offset_s, kind)
-    (1, 'Noé', 0, 'ding'), (1, 'Abraham?', 0, 'ding'),
-    (2, '500', 0, 'ding'),
-    (4, None, 0.3, 'thunder'), (4, '1656', 0, 'boom'), (4, '98.', 0, 'ding'),
-    (5, '2158.', 0, 'boom'),
-    (6, '1948', 0, 'boom'), (6, '175.', 0, 'ding'),
-    (7, 'Sem', 0, 'whoosh'), (7, '35', 0, 'ding'),
-    (8, 'diluvio.', -0.3, 'whoosh'),
-    (9, '98', 0, 'ding'), (9, '243', 0, 'ding'),
-    (10, 'Adán.', 0, 'ding'), (10, 'Matusalén.', 0, 'ding'), (10, 'Sem.', 0, 'ding'), (10, 'Abraham.', 0, 'ding'), (10, 'tres', 0, 'boom'),
-    (11, 'Edén', 0, 'ding'), (11, 'boca', 0, 'ding'), (11, 'estuvo', 0, 'ding'),
-    (12, 'parte', 0, 'ding'),
-]
+cues = EP['cues']  # [scene, word or null, offset_s, kind]
 for sc, wd, off, kind in cues:
     at = (wt(sc, wd) if wd else S[sc]['start']) + off
     if kind == 'ding':
@@ -266,7 +258,7 @@ for sc, wd, off, kind in cues:
         place(sfx, thunder(), at, 0.7)
     elif kind == 'whoosh':
         place(sfx, whoosh(0.6), at - 0.3, 0.6)
-for sc in (4, 5):
+for sc in EP.get('rain_scenes', []):
     place(sfx, rain(S[sc]['end'] - S[sc]['start']), S[sc]['start'], 1.0)
 
 

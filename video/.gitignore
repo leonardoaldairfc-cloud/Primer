@@ -1,5 +1,4 @@
-preview/
-tts/raw_*.wav
-tts/test_*.wav
-audio/mix_raw.wav
-out/video_sin_audio.mp4
+*/preview/
+*/tts/raw_*.wav
+*/audio/mix_raw.wav
+*/out/video_sin_audio.mp4

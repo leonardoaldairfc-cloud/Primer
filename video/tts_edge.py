@@ -1,6 +1,6 @@
 """Narration with Microsoft neural voices (edge-tts) + exact word timings.
 
-Usage: python tts_edge.py [voice] [rate]
+Usage: python tts_edge.py <episode_dir> [voice] [rate]
   voice default es-MX-JorgeNeural, rate default +6%
 Writes tts/seg_XX.wav and tts/words_XX.json (word, start, end in seconds).
 Needs network access to speech.platform.bing.com (through HTTPS_PROXY if set).
@@ -8,8 +8,9 @@ Needs network access to speech.platform.bing.com (through HTTPS_PROXY if set).
 import asyncio, json, os, subprocess, sys
 import edge_tts
 
-VOICE = sys.argv[1] if len(sys.argv) > 1 else 'es-MX-JorgeNeural'
-RATE = sys.argv[2] if len(sys.argv) > 2 else '+6%'
+os.chdir(sys.argv[1])
+VOICE = sys.argv[2] if len(sys.argv) > 2 else 'es-MX-JorgeNeural'
+RATE = sys.argv[3] if len(sys.argv) > 3 else '+15%'
 PROXY = os.environ.get('HTTPS_PROXY')
 
 
