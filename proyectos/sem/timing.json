@@ -1,0 +1,1558 @@
+{
+ "segments": [
+  {
+   "scene": 1,
+   "say": "¿Sabías que, según la Biblia, un hijo de Noé sobrevivió a Abraham?",
+   "show": "¿Sabías que, según la Biblia, un hijo de Noé sobrevivió a Abraham?",
+   "hl": [
+    "Noé",
+    "sobrevivió",
+    "Abraham?"
+   ],
+   "pause": 0.45,
+   "t0": 0.4,
+   "t1": 4.451
+  },
+  {
+   "scene": 1,
+   "say": "Se llamaba Sem.",
+   "show": "Se llamaba Sem.",
+   "hl": [
+    "Sem."
+   ],
+   "pause": 0.4,
+   "t0": 4.811,
+   "t1": 6.133
+  },
+  {
+   "scene": 2,
+   "say": "Vio el mundo antes del diluvio.",
+   "show": "Vio el mundo antes del diluvio…",
+   "hl": [
+    "diluvio…"
+   ],
+   "pause": 0.3,
+   "t0": 6.453,
+   "t1": 8.322
+  },
+  {
+   "scene": 2,
+   "say": "Subió al arca.",
+   "show": "subió al arca…",
+   "hl": [
+    "arca…"
+   ],
+   "pause": 0.3,
+   "t0": 8.562,
+   "t1": 9.487
+  },
+  {
+   "scene": 2,
+   "say": "Y vio cómo el agua lo cubría todo.",
+   "show": "y vio cómo el agua lo cubría todo.",
+   "hl": [
+    "todo."
+   ],
+   "pause": 0.45,
+   "t0": 9.727,
+   "t1": 11.579
+  },
+  {
+   "scene": 3,
+   "say": "Pero lo increíble viene después.",
+   "show": "Pero lo increíble viene después.",
+   "hl": [
+    "increíble"
+   ],
+   "pause": 0.25,
+   "t0": 11.939,
+   "t1": 13.648
+  },
+  {
+   "scene": 3,
+   "say": "Haz la cuenta.",
+   "show": "Haz la cuenta.",
+   "hl": [
+    "cuenta."
+   ],
+   "pause": 0.35,
+   "t0": 13.848,
+   "t1": 14.697
+  },
+  {
+   "scene": 3,
+   "say": "El diluvio fue en el año mil seiscientos cincuenta y seis, contando desde Adán.",
+   "show": "El diluvio fue en el año 1656, contando desde Adán.",
+   "hl": [
+    "1656,"
+   ],
+   "num": "1656",
+   "pause": 0.3,
+   "t0": 14.977,
+   "t1": 18.909
+  },
+  {
+   "scene": 3,
+   "say": "Sem tenía noventa y ocho años.",
+   "show": "Sem tenía 98 años.",
+   "hl": [
+    "98"
+   ],
+   "num": "98",
+   "pause": 0.25,
+   "t0": 19.149,
+   "t1": 21.103
+  },
+  {
+   "scene": 3,
+   "say": "Y vivió seiscientos.",
+   "show": "Y vivió 600.",
+   "hl": [
+    "600."
+   ],
+   "num": "600",
+   "pause": 0.3,
+   "t0": 21.303,
+   "t1": 22.487
+  },
+  {
+   "scene": 3,
+   "say": "Súmalo: murió en el año dos mil ciento cincuenta y ocho.",
+   "show": "Súmalo: murió en el año 2158.",
+   "hl": [
+    "2158."
+   ],
+   "num": "2158",
+   "pause": 0.45,
+   "t0": 22.727,
+   "t1": 26.129
+  },
+  {
+   "scene": 4,
+   "say": "Abraham nació en el mil novecientos cuarenta y ocho.",
+   "show": "Abraham nació en el 1948…",
+   "hl": [
+    "1948…"
+   ],
+   "pause": 0.3,
+   "t0": 26.489,
+   "t1": 28.996
+  },
+  {
+   "scene": 4,
+   "say": "Y murió en el dos mil ciento veintitrés.",
+   "show": "y murió en el 2123.",
+   "hl": [
+    "2123."
+   ],
+   "pause": 0.35,
+   "t0": 29.236,
+   "t1": 31.384
+  },
+  {
+   "scene": 4,
+   "say": "O sea: el hombre que vio el diluvio seguía vivo treinta y cinco años después de la muerte de Abraham.",
+   "show": "O sea: el hombre que vio el diluvio seguía vivo 35 años después de la muerte de Abraham.",
+   "hl": [
+    "vivo",
+    "35"
+   ],
+   "pause": 0.5,
+   "t0": 31.664,
+   "t1": 37.177
+  },
+  {
+   "scene": 5,
+   "say": "Y ahora viene lo más fuerte.",
+   "show": "Y ahora viene lo más fuerte.",
+   "hl": [
+    "fuerte."
+   ],
+   "pause": 0.3,
+   "t0": 37.577,
+   "t1": 39.151
+  },
+  {
+   "scene": 5,
+   "say": "Adán vivió novecientos treinta años.",
+   "show": "Adán vivió 930 años.",
+   "hl": [
+    "930"
+   ],
+   "pause": 0.2,
+   "t0": 39.391,
+   "t1": 41.374
+  },
+  {
+   "scene": 5,
+   "say": "Matusalén convivió con él doscientos cuarenta y tres.",
+   "show": "Matusalén convivió con él 243.",
+   "hl": [
+    "Matusalén",
+    "243."
+   ],
+   "pause": 0.2,
+   "t0": 41.534,
+   "t1": 44.431
+  },
+  {
+   "scene": 5,
+   "say": "Sem convivió casi cien años con Matusalén.",
+   "show": "Sem convivió casi 100 años con Matusalén.",
+   "hl": [
+    "100"
+   ],
+   "pause": 0.2,
+   "t0": 44.591,
+   "t1": 47.467
+  },
+  {
+   "scene": 5,
+   "say": "Y Abraham vivió toda su vida al mismo tiempo que Sem.",
+   "show": "Y Abraham vivió toda su vida al mismo tiempo que Sem.",
+   "hl": [
+    "toda",
+    "vida"
+   ],
+   "pause": 0.4,
+   "t0": 47.627,
+   "t1": 50.434
+  },
+  {
+   "scene": 5,
+   "say": "De Adán a Abraham, la historia solo necesitó tres voces.",
+   "show": "De Adán a Abraham, la historia solo necesitó tres voces:",
+   "hl": [
+    "tres",
+    "voces:"
+   ],
+   "pause": 0.35,
+   "t0": 50.754,
+   "t1": 54.276
+  },
+  {
+   "scene": 5,
+   "say": "Adán.",
+   "show": "Adán…",
+   "hl": [
+    "Adán…"
+   ],
+   "pause": 0.25,
+   "t0": 54.556,
+   "t1": 55.115
+  },
+  {
+   "scene": 5,
+   "say": "Matusalén.",
+   "show": "Matusalén…",
+   "hl": [
+    "Matusalén…"
+   ],
+   "pause": 0.25,
+   "t0": 55.315,
+   "t1": 56.066
+  },
+  {
+   "scene": 5,
+   "say": "Y Sem.",
+   "show": "y Sem.",
+   "hl": [
+    "Sem."
+   ],
+   "pause": 0.5,
+   "t0": 56.266,
+   "t1": 56.839
+  },
+  {
+   "scene": 6,
+   "say": "Lo que pasó en el Edén pudo llegar a Abraham contado por gente que conoció al hombre que estuvo ahí.",
+   "show": "Lo que pasó en el Edén pudo llegar a Abraham contado por gente que conoció al hombre que estuvo ahí.",
+   "hl": [
+    "Edén",
+    "ahí."
+   ],
+   "pause": 0.45,
+   "t0": 57.239,
+   "t1": 62.195
+  },
+  {
+   "scene": 6,
+   "say": "Todo sale de Génesis cinco, once y veinticinco.",
+   "show": "Todo sale de Génesis 5, 11 y 25.",
+   "hl": [
+    "Génesis"
+   ],
+   "pause": 0.35,
+   "t0": 62.555,
+   "t1": 65.609
+  },
+  {
+   "scene": 7,
+   "say": "Envíaselo a ese amigo que cree que ya sabe todo de la Biblia.",
+   "show": "Envíaselo a ese amigo que cree que ya sabe todo de la Biblia.",
+   "hl": [
+    "Envíaselo",
+    "todo"
+   ],
+   "pause": 0.8,
+   "t0": 65.889,
+   "t1": 69.169
+  }
+ ],
+ "words": [
+  {
+   "seg": 0,
+   "w": "¿Sabías",
+   "t0": 0.4,
+   "t1": 0.84,
+   "hl": false
+  },
+  {
+   "seg": 0,
+   "w": "que,",
+   "t0": 0.84,
+   "t1": 1.105,
+   "hl": false
+  },
+  {
+   "seg": 0,
+   "w": "según",
+   "t0": 1.105,
+   "t1": 1.486,
+   "hl": false
+  },
+  {
+   "seg": 0,
+   "w": "la",
+   "t0": 1.486,
+   "t1": 1.692,
+   "hl": false
+  },
+  {
+   "seg": 0,
+   "w": "Biblia,",
+   "t0": 1.692,
+   "t1": 2.132,
+   "hl": false
+  },
+  {
+   "seg": 0,
+   "w": "un",
+   "t0": 2.132,
+   "t1": 2.338,
+   "hl": false
+  },
+  {
+   "seg": 0,
+   "w": "hijo",
+   "t0": 2.338,
+   "t1": 2.661,
+   "hl": false
+  },
+  {
+   "seg": 0,
+   "w": "de",
+   "t0": 2.661,
+   "t1": 2.866,
+   "hl": false
+  },
+  {
+   "seg": 0,
+   "w": "Noé",
+   "t0": 2.866,
+   "t1": 3.13,
+   "hl": true
+  },
+  {
+   "seg": 0,
+   "w": "sobrevivió",
+   "t0": 3.13,
+   "t1": 3.805,
+   "hl": true
+  },
+  {
+   "seg": 0,
+   "w": "a",
+   "t0": 3.805,
+   "t1": 3.952,
+   "hl": false
+  },
+  {
+   "seg": 0,
+   "w": "Abraham?",
+   "t0": 3.952,
+   "t1": 4.451,
+   "hl": true
+  },
+  {
+   "seg": 1,
+   "w": "Se",
+   "t0": 4.811,
+   "t1": 5.092,
+   "hl": false
+  },
+  {
+   "seg": 1,
+   "w": "llamaba",
+   "t0": 5.092,
+   "t1": 5.772,
+   "hl": false
+  },
+  {
+   "seg": 1,
+   "w": "Sem.",
+   "t0": 5.772,
+   "t1": 6.133,
+   "hl": true
+  },
+  {
+   "seg": 2,
+   "w": "Vio",
+   "t0": 6.453,
+   "t1": 6.7,
+   "hl": false
+  },
+  {
+   "seg": 2,
+   "w": "el",
+   "t0": 6.7,
+   "t1": 6.893,
+   "hl": false
+  },
+  {
+   "seg": 2,
+   "w": "mundo",
+   "t0": 6.893,
+   "t1": 7.25,
+   "hl": false
+  },
+  {
+   "seg": 2,
+   "w": "antes",
+   "t0": 7.25,
+   "t1": 7.607,
+   "hl": false
+  },
+  {
+   "seg": 2,
+   "w": "del",
+   "t0": 7.607,
+   "t1": 7.855,
+   "hl": false
+  },
+  {
+   "seg": 2,
+   "w": "diluvio…",
+   "t0": 7.855,
+   "t1": 8.322,
+   "hl": true
+  },
+  {
+   "seg": 3,
+   "w": "subió",
+   "t0": 8.562,
+   "t1": 8.95,
+   "hl": false
+  },
+  {
+   "seg": 3,
+   "w": "al",
+   "t0": 8.95,
+   "t1": 9.159,
+   "hl": false
+  },
+  {
+   "seg": 3,
+   "w": "arca…",
+   "t0": 9.159,
+   "t1": 9.487,
+   "hl": true
+  },
+  {
+   "seg": 4,
+   "w": "y",
+   "t0": 9.727,
+   "t1": 9.849,
+   "hl": false
+  },
+  {
+   "seg": 4,
+   "w": "vio",
+   "t0": 9.849,
+   "t1": 10.069,
+   "hl": false
+  },
+  {
+   "seg": 4,
+   "w": "cómo",
+   "t0": 10.069,
+   "t1": 10.337,
+   "hl": false
+  },
+  {
+   "seg": 4,
+   "w": "el",
+   "t0": 10.337,
+   "t1": 10.507,
+   "hl": false
+  },
+  {
+   "seg": 4,
+   "w": "agua",
+   "t0": 10.507,
+   "t1": 10.775,
+   "hl": false
+  },
+  {
+   "seg": 4,
+   "w": "lo",
+   "t0": 10.775,
+   "t1": 10.946,
+   "hl": false
+  },
+  {
+   "seg": 4,
+   "w": "cubría",
+   "t0": 10.946,
+   "t1": 11.311,
+   "hl": false
+  },
+  {
+   "seg": 4,
+   "w": "todo.",
+   "t0": 11.311,
+   "t1": 11.579,
+   "hl": true
+  },
+  {
+   "seg": 5,
+   "w": "Pero",
+   "t0": 11.939,
+   "t1": 12.211,
+   "hl": false
+  },
+  {
+   "seg": 5,
+   "w": "lo",
+   "t0": 12.211,
+   "t1": 12.385,
+   "hl": false
+  },
+  {
+   "seg": 5,
+   "w": "increíble",
+   "t0": 12.385,
+   "t1": 12.905,
+   "hl": true
+  },
+  {
+   "seg": 5,
+   "w": "viene",
+   "t0": 12.905,
+   "t1": 13.227,
+   "hl": false
+  },
+  {
+   "seg": 5,
+   "w": "después.",
+   "t0": 13.227,
+   "t1": 13.648,
+   "hl": false
+  },
+  {
+   "seg": 6,
+   "w": "Haz",
+   "t0": 13.848,
+   "t1": 14.094,
+   "hl": false
+  },
+  {
+   "seg": 6,
+   "w": "la",
+   "t0": 14.094,
+   "t1": 14.286,
+   "hl": false
+  },
+  {
+   "seg": 6,
+   "w": "cuenta.",
+   "t0": 14.286,
+   "t1": 14.697,
+   "hl": true
+  },
+  {
+   "seg": 7,
+   "w": "El",
+   "t0": 14.977,
+   "t1": 15.143,
+   "hl": false
+  },
+  {
+   "seg": 7,
+   "w": "diluvio",
+   "t0": 15.143,
+   "t1": 15.545,
+   "hl": false
+  },
+  {
+   "seg": 7,
+   "w": "fue",
+   "t0": 15.545,
+   "t1": 15.758,
+   "hl": false
+  },
+  {
+   "seg": 7,
+   "w": "en",
+   "t0": 15.758,
+   "t1": 15.924,
+   "hl": false
+  },
+  {
+   "seg": 7,
+   "w": "el",
+   "t0": 15.924,
+   "t1": 16.09,
+   "hl": false
+  },
+  {
+   "seg": 7,
+   "w": "año",
+   "t0": 16.09,
+   "t1": 16.303,
+   "hl": false
+  },
+  {
+   "seg": 7,
+   "w": "1656,",
+   "t0": 16.303,
+   "t1": 17.891,
+   "hl": true
+  },
+  {
+   "seg": 7,
+   "w": "contando",
+   "t0": 17.891,
+   "t1": 18.341,
+   "hl": false
+  },
+  {
+   "seg": 7,
+   "w": "desde",
+   "t0": 18.341,
+   "t1": 18.649,
+   "hl": false
+  },
+  {
+   "seg": 7,
+   "w": "Adán.",
+   "t0": 18.649,
+   "t1": 18.909,
+   "hl": false
+  },
+  {
+   "seg": 8,
+   "w": "Sem",
+   "t0": 19.149,
+   "t1": 19.424,
+   "hl": false
+  },
+  {
+   "seg": 8,
+   "w": "tenía",
+   "t0": 19.424,
+   "t1": 19.821,
+   "hl": false
+  },
+  {
+   "seg": 8,
+   "w": "98",
+   "t0": 19.821,
+   "t1": 20.767,
+   "hl": true
+  },
+  {
+   "seg": 8,
+   "w": "años.",
+   "t0": 20.767,
+   "t1": 21.103,
+   "hl": false
+  },
+  {
+   "seg": 9,
+   "w": "Y",
+   "t0": 21.303,
+   "t1": 21.441,
+   "hl": false
+  },
+  {
+   "seg": 9,
+   "w": "vivió",
+   "t0": 21.441,
+   "t1": 21.799,
+   "hl": false
+  },
+  {
+   "seg": 9,
+   "w": "600.",
+   "t0": 21.799,
+   "t1": 22.487,
+   "hl": true
+  },
+  {
+   "seg": 10,
+   "w": "Súmalo:",
+   "t0": 22.727,
+   "t1": 23.167,
+   "hl": false
+  },
+  {
+   "seg": 10,
+   "w": "murió",
+   "t0": 23.167,
+   "t1": 23.548,
+   "hl": false
+  },
+  {
+   "seg": 10,
+   "w": "en",
+   "t0": 23.548,
+   "t1": 23.753,
+   "hl": false
+  },
+  {
+   "seg": 10,
+   "w": "el",
+   "t0": 23.753,
+   "t1": 23.959,
+   "hl": false
+  },
+  {
+   "seg": 10,
+   "w": "año",
+   "t0": 23.959,
+   "t1": 24.223,
+   "hl": false
+  },
+  {
+   "seg": 10,
+   "w": "2158.",
+   "t0": 24.223,
+   "t1": 26.129,
+   "hl": true
+  },
+  {
+   "seg": 11,
+   "w": "Abraham",
+   "t0": 26.489,
+   "t1": 26.88,
+   "hl": false
+  },
+  {
+   "seg": 11,
+   "w": "nació",
+   "t0": 26.88,
+   "t1": 27.179,
+   "hl": false
+  },
+  {
+   "seg": 11,
+   "w": "en",
+   "t0": 27.179,
+   "t1": 27.34,
+   "hl": false
+  },
+  {
+   "seg": 11,
+   "w": "el",
+   "t0": 27.34,
+   "t1": 27.501,
+   "hl": false
+  },
+  {
+   "seg": 11,
+   "w": "1948…",
+   "t0": 27.501,
+   "t1": 28.996,
+   "hl": true
+  },
+  {
+   "seg": 12,
+   "w": "y",
+   "t0": 29.236,
+   "t1": 29.362,
+   "hl": false
+  },
+  {
+   "seg": 12,
+   "w": "murió",
+   "t0": 29.362,
+   "t1": 29.69,
+   "hl": false
+  },
+  {
+   "seg": 12,
+   "w": "en",
+   "t0": 29.69,
+   "t1": 29.867,
+   "hl": false
+  },
+  {
+   "seg": 12,
+   "w": "el",
+   "t0": 29.867,
+   "t1": 30.044,
+   "hl": false
+  },
+  {
+   "seg": 12,
+   "w": "2123.",
+   "t0": 30.044,
+   "t1": 31.384,
+   "hl": true
+  },
+  {
+   "seg": 13,
+   "w": "O",
+   "t0": 31.664,
+   "t1": 31.79,
+   "hl": false
+  },
+  {
+   "seg": 13,
+   "w": "sea:",
+   "t0": 31.79,
+   "t1": 32.018,
+   "hl": false
+  },
+  {
+   "seg": 13,
+   "w": "el",
+   "t0": 32.018,
+   "t1": 32.195,
+   "hl": false
+  },
+  {
+   "seg": 13,
+   "w": "hombre",
+   "t0": 32.195,
+   "t1": 32.574,
+   "hl": false
+  },
+  {
+   "seg": 13,
+   "w": "que",
+   "t0": 32.574,
+   "t1": 32.802,
+   "hl": false
+  },
+  {
+   "seg": 13,
+   "w": "vio",
+   "t0": 32.802,
+   "t1": 33.03,
+   "hl": false
+  },
+  {
+   "seg": 13,
+   "w": "el",
+   "t0": 33.03,
+   "t1": 33.207,
+   "hl": false
+  },
+  {
+   "seg": 13,
+   "w": "diluvio",
+   "t0": 33.207,
+   "t1": 33.637,
+   "hl": false
+  },
+  {
+   "seg": 13,
+   "w": "seguía",
+   "t0": 33.637,
+   "t1": 34.016,
+   "hl": false
+  },
+  {
+   "seg": 13,
+   "w": "vivo",
+   "t0": 34.016,
+   "t1": 34.294,
+   "hl": true
+  },
+  {
+   "seg": 13,
+   "w": "35",
+   "t0": 34.294,
+   "t1": 35.129,
+   "hl": true
+  },
+  {
+   "seg": 13,
+   "w": "años",
+   "t0": 35.129,
+   "t1": 35.407,
+   "hl": false
+  },
+  {
+   "seg": 13,
+   "w": "después",
+   "t0": 35.407,
+   "t1": 35.837,
+   "hl": false
+  },
+  {
+   "seg": 13,
+   "w": "de",
+   "t0": 35.837,
+   "t1": 36.014,
+   "hl": false
+  },
+  {
+   "seg": 13,
+   "w": "la",
+   "t0": 36.014,
+   "t1": 36.191,
+   "hl": false
+  },
+  {
+   "seg": 13,
+   "w": "muerte",
+   "t0": 36.191,
+   "t1": 36.57,
+   "hl": false
+  },
+  {
+   "seg": 13,
+   "w": "de",
+   "t0": 36.57,
+   "t1": 36.747,
+   "hl": false
+  },
+  {
+   "seg": 13,
+   "w": "Abraham.",
+   "t0": 36.747,
+   "t1": 37.177,
+   "hl": false
+  },
+  {
+   "seg": 14,
+   "w": "Y",
+   "t0": 37.577,
+   "t1": 37.704,
+   "hl": false
+  },
+  {
+   "seg": 14,
+   "w": "ahora",
+   "t0": 37.704,
+   "t1": 38.034,
+   "hl": false
+  },
+  {
+   "seg": 14,
+   "w": "viene",
+   "t0": 38.034,
+   "t1": 38.364,
+   "hl": false
+  },
+  {
+   "seg": 14,
+   "w": "lo",
+   "t0": 38.364,
+   "t1": 38.542,
+   "hl": false
+  },
+  {
+   "seg": 14,
+   "w": "más",
+   "t0": 38.542,
+   "t1": 38.77,
+   "hl": false
+  },
+  {
+   "seg": 14,
+   "w": "fuerte.",
+   "t0": 38.77,
+   "t1": 39.151,
+   "hl": true
+  },
+  {
+   "seg": 15,
+   "w": "Adán",
+   "t0": 39.391,
+   "t1": 39.678,
+   "hl": false
+  },
+  {
+   "seg": 15,
+   "w": "vivió",
+   "t0": 39.678,
+   "t1": 40.017,
+   "hl": false
+  },
+  {
+   "seg": 15,
+   "w": "930",
+   "t0": 40.017,
+   "t1": 41.087,
+   "hl": true
+  },
+  {
+   "seg": 15,
+   "w": "años.",
+   "t0": 41.087,
+   "t1": 41.374,
+   "hl": false
+  },
+  {
+   "seg": 16,
+   "w": "Matusalén",
+   "t0": 41.534,
+   "t1": 42.082,
+   "hl": true
+  },
+  {
+   "seg": 16,
+   "w": "convivió",
+   "t0": 42.082,
+   "t1": 42.578,
+   "hl": false
+  },
+  {
+   "seg": 16,
+   "w": "con",
+   "t0": 42.578,
+   "t1": 42.812,
+   "hl": false
+  },
+  {
+   "seg": 16,
+   "w": "él",
+   "t0": 42.812,
+   "t1": 42.995,
+   "hl": false
+  },
+  {
+   "seg": 16,
+   "w": "243.",
+   "t0": 42.995,
+   "t1": 44.431,
+   "hl": true
+  },
+  {
+   "seg": 17,
+   "w": "Sem",
+   "t0": 44.591,
+   "t1": 44.875,
+   "hl": false
+  },
+  {
+   "seg": 17,
+   "w": "convivió",
+   "t0": 44.875,
+   "t1": 45.476,
+   "hl": false
+  },
+  {
+   "seg": 17,
+   "w": "casi",
+   "t0": 45.476,
+   "t1": 45.823,
+   "hl": false
+  },
+  {
+   "seg": 17,
+   "w": "100",
+   "t0": 45.823,
+   "t1": 46.171,
+   "hl": true
+  },
+  {
+   "seg": 17,
+   "w": "años",
+   "t0": 46.171,
+   "t1": 46.519,
+   "hl": false
+  },
+  {
+   "seg": 17,
+   "w": "con",
+   "t0": 46.519,
+   "t1": 46.803,
+   "hl": false
+  },
+  {
+   "seg": 17,
+   "w": "Matusalén.",
+   "t0": 46.803,
+   "t1": 47.467,
+   "hl": false
+  },
+  {
+   "seg": 18,
+   "w": "Y",
+   "t0": 47.627,
+   "t1": 47.747,
+   "hl": false
+  },
+  {
+   "seg": 18,
+   "w": "Abraham",
+   "t0": 47.747,
+   "t1": 48.155,
+   "hl": false
+  },
+  {
+   "seg": 18,
+   "w": "vivió",
+   "t0": 48.155,
+   "t1": 48.467,
+   "hl": false
+  },
+  {
+   "seg": 18,
+   "w": "toda",
+   "t0": 48.467,
+   "t1": 48.731,
+   "hl": true
+  },
+  {
+   "seg": 18,
+   "w": "su",
+   "t0": 48.731,
+   "t1": 48.899,
+   "hl": false
+  },
+  {
+   "seg": 18,
+   "w": "vida",
+   "t0": 48.899,
+   "t1": 49.162,
+   "hl": true
+  },
+  {
+   "seg": 18,
+   "w": "al",
+   "t0": 49.162,
+   "t1": 49.33,
+   "hl": false
+  },
+  {
+   "seg": 18,
+   "w": "mismo",
+   "t0": 49.33,
+   "t1": 49.642,
+   "hl": false
+  },
+  {
+   "seg": 18,
+   "w": "tiempo",
+   "t0": 49.642,
+   "t1": 50.002,
+   "hl": false
+  },
+  {
+   "seg": 18,
+   "w": "que",
+   "t0": 50.002,
+   "t1": 50.218,
+   "hl": false
+  },
+  {
+   "seg": 18,
+   "w": "Sem.",
+   "t0": 50.218,
+   "t1": 50.434,
+   "hl": false
+  },
+  {
+   "seg": 19,
+   "w": "De",
+   "t0": 50.754,
+   "t1": 50.96,
+   "hl": false
+  },
+  {
+   "seg": 19,
+   "w": "Adán",
+   "t0": 50.96,
+   "t1": 51.282,
+   "hl": false
+  },
+  {
+   "seg": 19,
+   "w": "a",
+   "t0": 51.282,
+   "t1": 51.429,
+   "hl": false
+  },
+  {
+   "seg": 19,
+   "w": "Abraham,",
+   "t0": 51.429,
+   "t1": 51.928,
+   "hl": false
+  },
+  {
+   "seg": 19,
+   "w": "la",
+   "t0": 51.928,
+   "t1": 52.133,
+   "hl": false
+  },
+  {
+   "seg": 19,
+   "w": "historia",
+   "t0": 52.133,
+   "t1": 52.691,
+   "hl": false
+  },
+  {
+   "seg": 19,
+   "w": "solo",
+   "t0": 52.691,
+   "t1": 53.014,
+   "hl": false
+  },
+  {
+   "seg": 19,
+   "w": "necesitó",
+   "t0": 53.014,
+   "t1": 53.571,
+   "hl": false
+  },
+  {
+   "seg": 19,
+   "w": "tres",
+   "t0": 53.571,
+   "t1": 53.894,
+   "hl": true
+  },
+  {
+   "seg": 19,
+   "w": "voces:",
+   "t0": 53.894,
+   "t1": 54.276,
+   "hl": true
+  },
+  {
+   "seg": 20,
+   "w": "Adán…",
+   "t0": 54.556,
+   "t1": 55.115,
+   "hl": true
+  },
+  {
+   "seg": 21,
+   "w": "Matusalén…",
+   "t0": 55.315,
+   "t1": 56.066,
+   "hl": true
+  },
+  {
+   "seg": 22,
+   "w": "y",
+   "t0": 56.266,
+   "t1": 56.471,
+   "hl": false
+  },
+  {
+   "seg": 22,
+   "w": "Sem.",
+   "t0": 56.471,
+   "t1": 56.839,
+   "hl": true
+  },
+  {
+   "seg": 23,
+   "w": "Lo",
+   "t0": 57.239,
+   "t1": 57.397,
+   "hl": false
+  },
+  {
+   "seg": 23,
+   "w": "que",
+   "t0": 57.397,
+   "t1": 57.599,
+   "hl": false
+  },
+  {
+   "seg": 23,
+   "w": "pasó",
+   "t0": 57.599,
+   "t1": 57.847,
+   "hl": false
+  },
+  {
+   "seg": 23,
+   "w": "en",
+   "t0": 57.847,
+   "t1": 58.005,
+   "hl": false
+  },
+  {
+   "seg": 23,
+   "w": "el",
+   "t0": 58.005,
+   "t1": 58.163,
+   "hl": false
+  },
+  {
+   "seg": 23,
+   "w": "Edén",
+   "t0": 58.163,
+   "t1": 58.41,
+   "hl": true
+  },
+  {
+   "seg": 23,
+   "w": "pudo",
+   "t0": 58.41,
+   "t1": 58.658,
+   "hl": false
+  },
+  {
+   "seg": 23,
+   "w": "llegar",
+   "t0": 58.658,
+   "t1": 58.996,
+   "hl": false
+  },
+  {
+   "seg": 23,
+   "w": "a",
+   "t0": 58.996,
+   "t1": 59.109,
+   "hl": false
+  },
+  {
+   "seg": 23,
+   "w": "Abraham",
+   "t0": 59.109,
+   "t1": 59.492,
+   "hl": false
+  },
+  {
+   "seg": 23,
+   "w": "contado",
+   "t0": 59.492,
+   "t1": 59.875,
+   "hl": false
+  },
+  {
+   "seg": 23,
+   "w": "por",
+   "t0": 59.875,
+   "t1": 60.077,
+   "hl": false
+  },
+  {
+   "seg": 23,
+   "w": "gente",
+   "t0": 60.077,
+   "t1": 60.37,
+   "hl": false
+  },
+  {
+   "seg": 23,
+   "w": "que",
+   "t0": 60.37,
+   "t1": 60.573,
+   "hl": false
+  },
+  {
+   "seg": 23,
+   "w": "conoció",
+   "t0": 60.573,
+   "t1": 60.956,
+   "hl": false
+  },
+  {
+   "seg": 23,
+   "w": "al",
+   "t0": 60.956,
+   "t1": 61.114,
+   "hl": false
+  },
+  {
+   "seg": 23,
+   "w": "hombre",
+   "t0": 61.114,
+   "t1": 61.452,
+   "hl": false
+  },
+  {
+   "seg": 23,
+   "w": "que",
+   "t0": 61.452,
+   "t1": 61.654,
+   "hl": false
+  },
+  {
+   "seg": 23,
+   "w": "estuvo",
+   "t0": 61.654,
+   "t1": 61.992,
+   "hl": false
+  },
+  {
+   "seg": 23,
+   "w": "ahí.",
+   "t0": 61.992,
+   "t1": 62.195,
+   "hl": true
+  },
+  {
+   "seg": 24,
+   "w": "Todo",
+   "t0": 62.555,
+   "t1": 62.891,
+   "hl": false
+  },
+  {
+   "seg": 24,
+   "w": "sale",
+   "t0": 62.891,
+   "t1": 63.227,
+   "hl": false
+  },
+  {
+   "seg": 24,
+   "w": "de",
+   "t0": 63.227,
+   "t1": 63.441,
+   "hl": false
+  },
+  {
+   "seg": 24,
+   "w": "Génesis",
+   "t0": 63.441,
+   "t1": 63.96,
+   "hl": true
+  },
+  {
+   "seg": 24,
+   "w": "5,",
+   "t0": 63.96,
+   "t1": 64.357,
+   "hl": false
+  },
+  {
+   "seg": 24,
+   "w": "11",
+   "t0": 64.357,
+   "t1": 64.693,
+   "hl": false
+  },
+  {
+   "seg": 24,
+   "w": "y",
+   "t0": 64.693,
+   "t1": 64.845,
+   "hl": false
+  },
+  {
+   "seg": 24,
+   "w": "25.",
+   "t0": 64.845,
+   "t1": 65.609,
+   "hl": false
+  },
+  {
+   "seg": 25,
+   "w": "Envíaselo",
+   "t0": 65.889,
+   "t1": 66.399,
+   "hl": true
+  },
+  {
+   "seg": 25,
+   "w": "a",
+   "t0": 66.399,
+   "t1": 66.52,
+   "hl": false
+  },
+  {
+   "seg": 25,
+   "w": "ese",
+   "t0": 66.52,
+   "t1": 66.739,
+   "hl": false
+  },
+  {
+   "seg": 25,
+   "w": "amigo",
+   "t0": 66.739,
+   "t1": 67.055,
+   "hl": false
+  },
+  {
+   "seg": 25,
+   "w": "que",
+   "t0": 67.055,
+   "t1": 67.274,
+   "hl": false
+  },
+  {
+   "seg": 25,
+   "w": "cree",
+   "t0": 67.274,
+   "t1": 67.541,
+   "hl": false
+  },
+  {
+   "seg": 25,
+   "w": "que",
+   "t0": 67.541,
+   "t1": 67.759,
+   "hl": false
+  },
+  {
+   "seg": 25,
+   "w": "ya",
+   "t0": 67.759,
+   "t1": 67.93,
+   "hl": false
+  },
+  {
+   "seg": 25,
+   "w": "sabe",
+   "t0": 67.93,
+   "t1": 68.197,
+   "hl": false
+  },
+  {
+   "seg": 25,
+   "w": "todo",
+   "t0": 68.197,
+   "t1": 68.464,
+   "hl": true
+  },
+  {
+   "seg": 25,
+   "w": "de",
+   "t0": 68.464,
+   "t1": 68.634,
+   "hl": false
+  },
+  {
+   "seg": 25,
+   "w": "la",
+   "t0": 68.634,
+   "t1": 68.804,
+   "hl": false
+  },
+  {
+   "seg": 25,
+   "w": "Biblia.",
+   "t0": 68.804,
+   "t1": 69.169,
+   "hl": false
+  }
+ ],
+ "duration": 69.809
+}

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;padding:0;background:#000;overflow:hidden}
+svg{display:block}
+text{font-family:Inter,'Inter Display',sans-serif}
+</style></head>
+<body>
+<svg id="v" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const W = 1080, H = 1920;
+let TIMING = null;            // injected: {segments, words, duration}
+const svg = document.getElementById('v');
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = k => { k = clamp(k); return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+const easeOut = k => 1 - Math.pow(1 - clamp(k), 3);
+const back = k => { k = clamp(k); const c = 1.7; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const prog = (t, a, d) => clamp((t - a) / d);
+function rnd(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+const S = i => TIMING.segments[i].t0;   // segment start
+const E = i => TIMING.segments[i].t1;   // segment end
+
+const DEFS = `
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#ffc35c"/><stop offset="1" stop-color="#d9771f"/></linearGradient>
+ <linearGradient id="blueN" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#dbe9ff"/><stop offset=".5" stop-color="#7fa8ff"/><stop offset="1" stop-color="#3d5fd6"/></linearGradient>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14" result="b"/>
+  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+ <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+ <radialGradient id="sunG"><stop offset="0" stop-color="#fff4cf"/><stop offset=".35" stop-color="#ffd27a"/><stop offset="1" stop-color="#ffb35a" stop-opacity="0"/></radialGradient>
+ <radialGradient id="orb"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffe6a0"/><stop offset="1" stop-color="#ffb84d" stop-opacity="0"/></radialGradient>
+ <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f7fe0"/><stop offset="1" stop-color="#0d1f5c"/></linearGradient>
+ <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d0" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></linearGradient>
+</defs>`;
+
+// ---------- backgrounds ----------
+function sky(c1, c2, c3) {
+  return `<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></linearGradient></defs>
+   <rect width="${W}" height="${H}" fill="url(#sk)"/>`;
+}
+function stars(t, n = 70, maxY = 900, op = 1) {
+  let s = '';
+  for (let i = 0; i < n; i++) {
+    const x = rnd(i) * W, y = rnd(i + 99) * maxY, r = 1 + rnd(i + 7) * 2.2;
+    const tw = .45 + .55 * Math.abs(Math.sin(t * (0.6 + rnd(i + 3) * 1.8) + i));
+    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#fff" opacity="${(tw * op).toFixed(2)}"/>`;
+  }
+  return s;
+}
+function sun(x, y, r, op = 1) {
+  return `<circle cx="${x}" cy="${y}" r="${r * 3}" fill="url(#sunG)" opacity="${.55 * op}"/>
+          <circle cx="${x}" cy="${y}" r="${r}" fill="#ffe2a0" opacity="${op}"/>`;
+}
+function hills(y0, col, amp, seed, t = 0, drift = 0) {
+  let d = `M0 ${H} L0 ${y0}`;
+  for (let x = 0; x <= W + 60; x += 60) {
+    const yy = y0 - amp * (0.5 + 0.5 * Math.sin(x / 210 + seed)) - amp * 0.35 * Math.sin(x / 90 + seed * 2);
+    d += ` L${x - drift * t % 60} ${yy.toFixed(1)}`;
+  }
+  return `<path d="${d} L${W} ${H} Z" fill="${col}"/>`;
+}
+function ground(y, col, dots = '#00000022') {
+  let s = `<rect x="0" y="${y}" width="${W}" height="${H - y}" fill="${col}"/>`;
+  for (let i = 0; i < 40; i++) {
+    const x = rnd(i + 500) * W, yy = y + 20 + rnd(i + 600) * (H - y - 30);
+    s += `<ellipse cx="${x.toFixed(0)}" cy="${yy.toFixed(0)}" rx="${(6 + rnd(i) * 14).toFixed(0)}" ry="${(3 + rnd(i + 1) * 5).toFixed(0)}" fill="${dots}"/>`;
+  }
+  return s;
+}
+
+// ---------- characters ----------
+// o: {x,y(feet),s,robe,sash,skin,hair,beard(0..1),beardCol,staff,walk(phase|null),glow,label,headband,op}
+function person(o) {
+  const s = o.s || 1, x = o.x, y = o.y, sk = o.skin || '#c98b5b';
+  const ph = o.walk == null ? null : o.walk;
+  const bob = ph == null ? 0 : Math.abs(Math.sin(ph)) * 6;
+  const lf = ph == null ? 0 : Math.sin(ph) * 14, rf = -lf;
+  const armSw = ph == null ? 0 : Math.sin(ph) * 6;
+  const g = [];
+  g.push(`<g transform="translate(${x} ${y - bob * s}) scale(${s})" opacity="${o.op == null ? 1 : o.op}">`);
+  if (o.glow) g.push(`<ellipse cx="0" cy="-150" rx="120" ry="200" fill="#ffd88a" opacity="${.35 * o.glow}" filter="url(#soft)"/>`);
+  g.push(`<ellipse cx="0" cy="2" rx="62" ry="10" fill="#000" opacity=".25"/>`);
+  // feet
+  g.push(`<ellipse cx="${-18 + lf}" cy="-4" rx="17" ry="8" fill="#2b1d16"/><ellipse cx="${18 + rf}" cy="-4" rx="17" ry="8" fill="#2b1d16"/>`);
+  // robe
+  g.push(`<path d="M-40 -222 Q-46 -120 -64 -12 Q0 -2 64 -12 Q46 -120 40 -222 Q0 -238 -40 -222Z" fill="${o.robe}"/>`);
+  g.push(`<path d="M-40 -222 Q-46 -120 -64 -12 Q-30 -7 -14 -6 Q-20 -120 -8 -228 Q-24 -230 -40 -222Z" fill="#000" opacity=".12"/>`);
+  if (o.sash) g.push(`<path d="M-42 -150 Q0 -138 42 -150 L42 -136 Q0 -124 -42 -136Z" fill="${o.sash}"/>
+                      <path d="M-8 -140 L-14 -60 L2 -60 L4 -140Z" fill="${o.sash}" opacity=".85"/>`);
+  if (o.cloak) g.push(`<path d="M-44 -224 Q-70 -110 -70 -14 L-56 -14 Q-52 -120 -30 -222Z" fill="${o.cloak}"/>`);
+  // arms
+  g.push(`<path d="M-38 -214 Q-58 ${-150 + armSw} -54 ${-104 + armSw} L-40 ${-104 + armSw} Q-42 -150 -26 -206Z" fill="${o.robe}" stroke="#00000022" stroke-width="2"/>`);
+  g.push(`<circle cx="-47" cy="${-100 + armSw}" r="10" fill="${sk}"/>`);
+  g.push(`<path d="M38 -214 Q58 ${-150 - armSw} 54 ${-104 - armSw} L40 ${-104 - armSw} Q42 -150 26 -206Z" fill="${o.robe}" stroke="#00000022" stroke-width="2"/>`);
+  g.push(`<circle cx="47" cy="${-100 - armSw}" r="10" fill="${sk}"/>`);
+  if (o.staff) g.push(`<path d="M52 ${-190 - armSw} L60 0" stroke="#d9a441" stroke-width="7" stroke-linecap="round"/>
+                       <path d="M52 ${-190 - armSw} q-4 -22 14 -26 q16 -2 14 16" stroke="#d9a441" stroke-width="7" fill="none" stroke-linecap="round"/>`);
+  if (o.phone) g.push(`<rect x="-14" y="-140" width="30" height="48" rx="6" fill="#111"/><rect x="-10" y="-136" width="22" height="40" rx="3" fill="#9fd4ff" opacity=".9"/>
+                       <ellipse cx="0" cy="-118" rx="60" ry="50" fill="#9fd4ff" opacity=".18" filter="url(#blur6)"/>`);
+  // neck + head
+  g.push(`<rect x="-10" y="-246" width="20" height="22" fill="${sk}"/>`);
+  g.push(`<ellipse cx="0" cy="-270" rx="29" ry="33" fill="${sk}"/>`);
+  // hair
+  const hc = o.hair || '#3b2414';
+  if (o.hood) g.push(`<path d="M-36 -268 Q-38 -316 0 -318 Q38 -316 36 -268 L30 -240 Q30 -292 0 -294 Q-30 -292 -30 -240Z" fill="${o.hood}"/>`);
+  else g.push(`<path d="M-30 -276 Q-30 -306 0 -306 Q30 -306 30 -276 Q22 -294 0 -292 Q-22 -294 -30 -276Z" fill="${hc}"/>`);
+  if (o.headband) g.push(`<path d="M-30 -284 Q0 -296 30 -284" stroke="${o.headband}" stroke-width="7" fill="none"/>`);
+  // eyes
+  g.push(`<circle cx="-10" cy="-272" r="3.2" fill="#2a1a12"/><circle cx="10" cy="-272" r="3.2" fill="#2a1a12"/>`);
+  if (o.beard) {
+    const L = 30 + 110 * o.beard, bc = o.beardCol || hc;
+    g.push(`<path d="M-28 -268 Q-26 ${-268 + L * .5} 0 ${-252 + L} Q26 ${-268 + L * .5} 28 -268 Q18 -250 0 -252 Q-18 -250 -28 -268Z" fill="${bc}"/>`);
+    g.push(`<path d="M-12 -258 Q0 -262 12 -258" stroke="${bc}" stroke-width="6" fill="none"/>`);
+  } else {
+    g.push(`<path d="M-8 -256 Q0 -251 8 -256" stroke="#7a4a2e" stroke-width="3" fill="none"/>`);
+  }
+  g.push(`</g>`);
+  if (o.label) {
+    const lo = o.labelOp == null ? 1 : o.labelOp;
+    g.push(`<text x="${x}" y="${y + 52 * s + 10}" text-anchor="middle" font-size="${o.labelSize || 34}" font-weight="700" fill="#fff" opacity="${lo}" style="paint-order:stroke" stroke="#00000066" stroke-width="6">${o.label}</text>`);
+  }
+  return g.join('');
+}
+
+// ---------- big numbers ----------
+function bigNum(txt, x, y, size, k, fill = 'url(#gold)') {
+  if (k <= 0) return '';
+  const sc = back(k), op = clamp(k * 2);
+  return `<g transform="translate(${x} ${y}) scale(${sc})" opacity="${op}">
+    <text text-anchor="middle" font-size="${size}" font-weight="900" fill="#000" opacity=".35" x="6" y="10" filter="url(#blur6)">${txt}</text>
+    <text text-anchor="middle" font-size="${size}" font-weight="900" fill="${fill}" stroke="#7a3b10" stroke-width="${size / 40}" style="paint-order:stroke">${txt}</text></g>`;
+}
+function countUp(a, b, k) { return Math.round(lerp(a, b, easeOut(k))); }
+function pill(txt, x, y, k, col = '#20183c') {
+  if (k <= 0) return '';
+  const w = txt.length * 22 + 60;
+  return `<g opacity="${clamp(k * 2)}" transform="translate(${x} ${y}) scale(${back(k)})">
+   <rect x="${-w / 2}" y="-40" width="${w}" height="64" rx="32" fill="${col}" opacity=".85" stroke="#ffd27a" stroke-width="3"/>
+   <text text-anchor="middle" y="5" font-size="38" font-weight="800" fill="#ffe2a0">${txt}</text></g>`;
+}
+
+// ---------- scenes ----------
+function scene1(t) {     // hook: Noah and his three sons at sunset
+  const k = prog(t, S(0), 6), zoom = 1 + 0.05 * k;
+  let s = sky('#1d1745', '#6a2f6e', '#f08a5d') + stars(t, 50, 600, .7) + sun(760, 980, 90);
+  s += hills(1120, '#5a2c5e', 90, 1) + hills(1220, '#3f2150', 70, 3) + ground(1300, '#2e1c3a');
+  const semK = prog(t, S(1) + .3, .8);
+  const fam = [
+    {x: 250, robe: '#2f8f87', sash: '#e3b23c', beard: .25, hair: '#3b2414', label: 'Cam'},
+    {x: 470, robe: '#a8763e', sash: '#7a3b2e', beard: 1, beardCol: '#f2efe9', hair: '#f2efe9', staff: true, headband: '#b33a3a', label: 'Noé', cloak: '#7a2f3a'},
+    {x: 700 - 30 * semK, robe: '#3d63c9', sash: '#e3b23c', beard: .3, hair: '#2a180e', label: 'Sem', glow: semK, s: 1 + .12 * semK},
+    {x: 900, robe: '#7d3f9c', sash: '#e8d6a0', beard: .2, hair: '#4a2a14', label: 'Jafet'},
+  ];
+  s += `<g transform="translate(540 1500) scale(${zoom}) translate(-540 -1500)">`;
+  fam.forEach((p, i) => {
+    const appear = easeOut(prog(t, S(0) + .3 + i * .35, .7));
+    s += person({...p, y: 1520 + (1 - appear) * 40, s: (p.s || 1) * 1.05, op: appear,
+                 labelOp: p.label === 'Sem' ? clamp(semK * 2) : .0});
+  });
+  s += `</g>`;
+  if (semK > 0) s += pill('hijo de Noé', 700 - 30 * semK, 1060, semK);
+  return s;
+}
+function scene2(t) {     // flood
+  const a = S(2), k = prog(t, a, E(4) - a);
+  let s = sky('#070b22', '#16245a', '#2c4a8a') + stars(t, 25, 400, .3);
+  // clouds
+  for (let i = 0; i < 6; i++) {
+    const cx = (rnd(i) * 1400 + t * (20 + i * 6)) % 1500 - 200, cy = 200 + rnd(i + 3) * 300;
+    s += `<ellipse cx="${cx}" cy="${cy}" rx="${260 + rnd(i) * 120}" ry="${70 + rnd(i + 1) * 40}" fill="#2a2f55" opacity=".85"/>`;
+  }
+  // lightning
+  const lt = (t * 1.3) % 3.1;
+  if (lt < .18) {
+    s += `<rect width="${W}" height="${H}" fill="#cfe0ff" opacity="${.35 * (1 - lt / .18)}"/>
+     <path d="M640 260 L590 520 L650 520 L560 860" stroke="#eaf2ff" stroke-width="9" fill="none" filter="url(#glow)"/>`;
+  }
+  // mountains that get covered
+  s += hills(1150, '#2b2a55', 160, 2) + ground(1300, '#262046');
+  // rising water
+  const wl = lerp(1700, 1050, ease(k));
+  let d = `M0 ${H} L0 ${wl}`;
+  for (let x = 0; x <= W; x += 30) d += ` L${x} ${(wl + 18 * Math.sin(x / 70 + t * 2.4) + 10 * Math.sin(x / 33 - t * 3)).toFixed(1)}`;
+  s += `<path d="${d} L${W} ${H}Z" fill="url(#water)"/>`;
+  // ark rides on the water
+  const ax = 540, ay = wl - 20 + 10 * Math.sin(t * 1.6), rot = 3 * Math.sin(t * 1.3);
+  const arkK = easeOut(prog(t, S(3) - .2, 1));
+  s += `<g transform="translate(${ax} ${ay + (1 - arkK) * 300}) rotate(${rot})" opacity="${arkK}">
+     <path d="M-300 -60 L300 -60 L250 40 L-250 40Z" fill="#8a5a33"/>
+     <path d="M-300 -60 L300 -60 L292 -40 L-292 -40Z" fill="#a8723f"/>
+     ${[0,1,2,3].map(i=>`<path d="M-270 ${-20+i*15} L270 ${-20+i*15}" stroke="#6e4426" stroke-width="3"/>`).join('')}
+     <rect x="-170" y="-170" width="340" height="110" fill="#a06a3a"/><path d="M-200 -170 L0 -240 L200 -170Z" fill="#6e4426"/>
+     ${[0,1,2,3,4].map(i=>`<rect x="${-140+i*60}" y="-140" width="30" height="34" rx="4" fill="#2b1a10"/>`).join('')}
+     <rect x="-160" y="-140" width="30" height="34" rx="4" fill="#ffd27a" opacity="${.5 + .5 * Math.sin(t * 4)}"/></g>`;
+  // rain
+  for (let i = 0; i < 90; i++) {
+    const x = (rnd(i) * W + t * 120) % W, y = (rnd(i + 40) * H + t * 1400 * (0.8 + rnd(i) * .4)) % H;
+    s += `<path d="M${x.toFixed(0)} ${y.toFixed(0)} l-10 38" stroke="#a9c6ff" stroke-width="2.5" opacity=".55"/>`;
+  }
+  return s;
+}
+function scene3(t) {     // the math
+  let s = sky('#120f33', '#3b2263', '#a24d6e') + stars(t, 80, 900, .8) + hills(1350, '#2a1a45', 60, 5) + ground(1420, '#1f1533');
+  s += person({x: 540, y: 1640, s: 1.05, robe: '#3d63c9', sash: '#e3b23c', beard: .55, hair: '#2a180e', label: 'Sem', staff: true});
+  const k1656 = prog(t, S(7) + 1.4, .9), k98 = prog(t, S(8) + .5, .6), k600 = prog(t, S(9) + .4, .6), kSum = prog(t, S(10) + 1.0, .9);
+  const intro = prog(t, S(6), .6);
+  if (k1656 <= 0) s += bigNum('?', 540, 900, 300, intro, 'url(#blueN)');
+  // stacked equation
+  const fade1 = 1 - prog(t, S(10) + .8, .35);
+  s += `<g opacity="${fade1}">`;
+  s += bigNum(countUp(0, 1656, k1656 * 1.2).toString(), 540, 760, 230, k1656);
+  if (k1656 > 0) s += `<text x="540" y="820" text-anchor="middle" font-size="40" font-weight="700" fill="#e8dcff" opacity="${k1656}">año del diluvio (desde Adán)</text>`;
+  s += bigNum('− 98', 540, 960, 150, k98, 'url(#blueN)');
+  if (k98 > 0) s += `<text x="540" y="1012" text-anchor="middle" font-size="36" font-weight="700" fill="#e8dcff" opacity="${k98}">edad de Sem en el diluvio</text>`;
+  s += bigNum('+ 600', 540, 1150, 150, k600, 'url(#blueN)');
+  if (k600 > 0) s += `<text x="540" y="1202" text-anchor="middle" font-size="36" font-weight="700" fill="#e8dcff" opacity="${k600}">años que vivió</text>`;
+  s += `</g>`;
+  if (kSum > 0) {
+    s += `<circle cx="540" cy="900" r="${300 * easeOut(kSum)}" fill="url(#orb)" opacity="${.5 * (1 - kSum * .5)}"/>`;
+    s += bigNum(countUp(1558, 2158, kSum * 1.3).toString(), 540, 980, 300, kSum);
+    s += `<text x="540" y="1070" text-anchor="middle" font-size="46" font-weight="800" fill="#ffe2a0" opacity="${kSum}">año en que muere Sem</text>`;
+    s += `<text x="540" y="740" text-anchor="middle" font-size="44" font-weight="700" fill="#e8dcff" opacity="${kSum}">1656 − 98 + 600 =</text>`;
+  }
+  return s;
+}
+function timeline(t, x0, x1, y0, ymin, ymax, step = 100) {
+  const X = yr => x0 + (yr - ymin) / (ymax - ymin) * (x1 - x0);
+  let s = `<path d="M${x0} ${y0} L${x1} ${y0}" stroke="#ffffff55" stroke-width="4"/>`;
+  for (let yr = ymin; yr <= ymax; yr += step) {
+    s += `<path d="M${X(yr)} ${y0 - 10} L${X(yr)} ${y0 + 10}" stroke="#ffffff88" stroke-width="3"/>
+          <text x="${X(yr)}" y="${y0 + 50}" text-anchor="middle" font-size="26" fill="#d8ccff" font-weight="600">${yr}</text>`;
+  }
+  return {s, X};
+}
+function bar(X, a, b, y, h, col, k, label, lop = 1) {
+  const xa = X(a), xb = lerp(xa, X(b), easeOut(k));
+  if (k <= 0) return '';
+  return `<rect x="${xa}" y="${y}" width="${Math.max(0, xb - xa)}" height="${h}" rx="${h / 2}" fill="${col}"/>
+   <text x="${xa}" y="${y - 14}" font-size="34" font-weight="800" fill="#fff" opacity="${lop * clamp(k * 2)}">${label}</text>`;
+}
+function scene4(t) {     // Abraham vs Sem timeline
+  let s = sky('#151238', '#3a2466', '#c4606a') + stars(t, 60, 700, .7) + sun(170, 1290, 60, .8) + hills(1330, '#2c1a48', 70, 7) + ground(1400, '#20163a');
+  const {s: ax, X} = timeline(t, 90, 990, 1120, 1500, 2200);
+  s += ax;
+  const kSem = prog(t, S(11) - .2, 1.6), kAbr = prog(t, S(11) + .6, 2.2), kDie = prog(t, S(12) + .4, .5), k35 = prog(t, S(13) + 3.2, .7);
+  s += bar(X, 1558, 2158, 860, 46, '#e3a33c', kSem, 'Sem  1558 – 2158');
+  s += bar(X, 1948, lerp(1948, 2123, clamp(kAbr * 1.0)), 990, 46, '#5b8cff', kAbr > 0 ? 1 : 0, 'Abraham  1948 – 2123');
+  if (kDie > 0) s += `<path d="M${X(2123)} 960 L${X(2123)} 1110" stroke="#ff6b6b" stroke-width="5" stroke-dasharray="10 8" opacity="${kDie}"/>
+     <text x="${X(2123)}" y="1180" text-anchor="middle" font-size="30" font-weight="800" fill="#ff9b9b" opacity="${kDie}">✝ 2123</text>`;
+  if (k35 > 0) {
+    const pulse = .6 + .4 * Math.sin(t * 6);
+    s += `<rect x="${X(2123)}" y="852" width="${X(2158) - X(2123)}" height="62" rx="12" fill="#fff2c2" opacity="${.35 * pulse * k35}"/>`;
+    s += bigNum('+35', X(2140), 790, 120, k35);
+    s += `<text x="${X(2140)}" y="830" text-anchor="middle" font-size="30" font-weight="800" fill="#ffe2a0" opacity="${k35}"></text>`;
+  }
+  // characters
+  s += person({x: 330, y: 1660, s: .95, robe: '#3d63c9', sash: '#e3b23c', beard: .9, beardCol: '#eeeae2', hair: '#eeeae2', staff: true, label: 'Sem', glow: k35});
+  s += person({x: 760, y: 1660, s: .95, robe: '#8c4a2f', sash: '#e8d6a0', beard: .7, beardCol: '#6b5a4a', hair: '#5b4636', headband: '#e8d6a0', staff: true,
+               label: 'Abraham', op: 1 - .65 * kDie});
+  return s;
+}
+function scene5(t) {     // the chain Adam -> Methuselah -> Shem -> Abraham
+  let s = sky('#0f0d2e', '#2d1f5c', '#7a3d77') + stars(t, 90, 1200, .8);
+  const {s: ax, X} = timeline(t, 70, 1010, 1130, 0, 2200, 500);
+  s += ax;
+  const rows = [
+    {n: 'Adán', a: 0, b: 930, y: 640, c: '#7fc97a', k: prog(t, S(15) - .1, 1.2)},
+    {n: 'Matusalén', a: 687, b: 1656, y: 760, c: '#c98bd9', k: prog(t, S(16) - .1, 1.2)},
+    {n: 'Sem', a: 1558, b: 2158, y: 880, c: '#e3a33c', k: prog(t, S(17) - .1, 1.2)},
+    {n: 'Abraham', a: 1948, b: 2123, y: 1000, c: '#5b8cff', k: prog(t, S(18) - .1, 1.2)},
+  ];
+  rows.forEach(r => s += bar(X, r.a, r.b, r.y, 40, r.c, r.k, r.n));
+  // overlaps
+  const ov = [[687, 930, 640, 800, '243 años', S(16) + 1.6], [1558, 1656, 760, 920, '98 años', S(17) + 1.4], [1948, 2123, 880, 1040, 'toda su vida', S(18) + 1.6]];
+  ov.forEach(([a, b, y1, y2, lab, ts]) => {
+    const k = prog(t, ts, .6);
+    if (k > 0) s += `<rect x="${X(a)}" y="${y1 - 6}" width="${X(b) - X(a)}" height="${y2 - y1 - 70}" rx="10" fill="#fff6d0" opacity="${.22 * k}" stroke="#ffe2a0" stroke-width="3"/>
+       <text x="${(X(a) + X(b)) / 2}" y="${y1 - 26}" text-anchor="middle" font-size="30" font-weight="800" fill="#ffe2a0" opacity="${k}">${lab}</text>`;
+  });
+  // the four voices
+  const ppl = [
+    {x: 150, robe: '#5a8f4e', sash: '#c9b36b', beard: .9, beardCol: '#e9e5dc', hair: '#e9e5dc', label: 'Adán'},
+    {x: 410, robe: '#9a5bb0', sash: '#e3b23c', beard: 1, beardCol: '#f2efe9', hair: '#f2efe9', staff: true, label: 'Matusalén', headband: '#b33a3a'},
+    {x: 670, robe: '#3d63c9', sash: '#e3b23c', beard: .9, beardCol: '#eeeae2', hair: '#eeeae2', staff: true, label: 'Sem'},
+    {x: 930, robe: '#8c4a2f', sash: '#e8d6a0', beard: .7, beardCol: '#6b5a4a', hair: '#5b4636', headband: '#e8d6a0', label: 'Abraham'},
+  ];
+  const hot = [S(20), S(21), S(22), S(22) + .6];
+  ppl.forEach((p, i) => {
+    const g = t > hot[i] ? clamp(1 - (t - hot[i] - .9) * .6) : 0;
+    s += person({...p, y: 1700, s: .78, glow: Math.max(g, prog(t, S(19) + 2, .5) * .25), labelSize: 30});
+  });
+  // voice orb travelling along the chain
+  const ko = prog(t, S(20) - .1, S(22) + .8 - S(20));
+  if (ko > 0 && ko < 1) {
+    const xs = [150, 410, 670, 930], seg = ko * 3, i = Math.min(2, Math.floor(seg)), f = ease(seg - i);
+    const ox = lerp(xs[i], xs[i + 1], f), oy = 1380 - 120 * Math.sin(f * Math.PI);
+    s += `<circle cx="${ox}" cy="${oy}" r="60" fill="url(#orb)"/>`;
+    for (let r = 0; r < 3; r++) s += `<circle cx="${ox}" cy="${oy}" r="${30 + ((t * 80 + r * 30) % 90)}" fill="none" stroke="#ffe2a0" stroke-width="3" opacity="${.5 - ((t * 80 + r * 30) % 90) / 180}"/>`;
+  }
+  const k3 = prog(t, S(19) + 2.6, .6);
+  if (k3 > 0 && t < S(20) + .2) s += bigNum('3', 540, 1330, 220, k3);
+  return s;
+}
+function scene6(t) {     // Eden + Genesis reference
+  let s = sky('#2b2a6e', '#8b5aa8', '#ffcf8a') + sun(540, 900, 120) + hills(1150, '#3f7a5a', 120, 4) + hills(1250, '#2f6448', 90, 9) + ground(1330, '#245338', '#00000018');
+  // light rays
+  for (let i = 0; i < 6; i++) s += `<path d="M${380 + i * 70} 0 L${300 + i * 90} 1300 L${360 + i * 90} 1300 L${420 + i * 70} 0Z" fill="url(#ray)" opacity="${.25 + .15 * Math.sin(t * 1.5 + i)}"/>`;
+  // tree of life
+  s += `<path d="M520 1400 Q510 1220 470 1080 L610 1080 Q570 1220 560 1400Z" fill="#6b4226"/>`;
+  [[540, 950, 230], [400, 1030, 150], [680, 1030, 150], [470, 860, 140], [620, 860, 140]].forEach(([x, y, r], i) =>
+    s += `<circle cx="${x}" cy="${y}" r="${r}" fill="${i % 2 ? '#3f8f5a' : '#4fa868'}"/>`);
+  for (let i = 0; i < 14; i++) s += `<circle cx="${400 + rnd(i + 70) * 280}" cy="${830 + rnd(i + 80) * 260}" r="13" fill="#e8463c" opacity="${.7 + .3 * Math.sin(t * 2 + i)}"/>`;
+  // river
+  s += `<path d="M0 1560 Q300 1480 540 1540 T1080 1500 L1080 1600 Q800 1640 540 1600 T0 1640Z" fill="#5fb3e8" opacity=".85"/>`;
+  // flowers
+  for (let i = 0; i < 26; i++) s += `<circle cx="${rnd(i + 200) * W}" cy="${1360 + rnd(i + 300) * 520}" r="${6 + rnd(i) * 6}" fill="${['#ffd27a', '#ff8fb1', '#fff'][i % 3]}"/>`;
+  // Genesis scroll
+  const kg = prog(t, S(24) + .2, .7);
+  if (kg > 0) {
+    const h = 520 * easeOut(kg);
+    s += `<rect width="${W}" height="${H}" fill="#0b0820" opacity="${.45 * kg}"/>
+     <g transform="translate(540 1000)"><rect x="-330" y="${-h / 2}" width="660" height="${h}" fill="#f1dfb4" stroke="#b8925a" stroke-width="6"/>
+     <rect x="-360" y="${-h / 2 - 26}" width="720" height="40" rx="20" fill="#c9a36a"/><rect x="-360" y="${h / 2 - 14}" width="720" height="40" rx="20" fill="#c9a36a"/>
+     <g opacity="${prog(t, S(24) + .7, .4)}">
+     <text y="-140" text-anchor="middle" font-size="58" font-weight="900" fill="#5a3a1a">GÉNESIS</text>
+     ${['5', '11', '25'].map((c, i) => `<text y="${-30 + i * 90}" text-anchor="middle" font-size="64" font-weight="800" fill="#7a4a1f" opacity="${prog(t, S(24) + 1 + i * .45, .4)}">capítulo ${c}</text>`).join('')}
+     </g></g>`;
+  }
+  return s;
+}
+function scene7(t) {     // CTA: modern person with phone
+  let s = sky('#120f33', '#3b2263', '#e07a5f') + stars(t, 70, 900, .8) + sun(200, 1080, 70, .9) + hills(1240, '#3a2150', 60, 11) + ground(1320, '#2a1a3c');
+  for (let i = 0; i < 5; i++) {
+    const a = t * .8 + i * 1.25, x = 540 + 360 * Math.cos(a), y = 900 + 180 * Math.sin(a);
+    s += `<circle cx="${x}" cy="${y}" r="26" fill="url(#orb)"/>`;
+  }
+  s += person({x: 540, y: 1700, s: 1.15, robe: '#2f8f99', skin: '#c98b5b', hood: '#2f8f99', phone: true, beard: 0});
+  const k = prog(t, S(25) + 1.0, .6);
+  s += pill('↗ comparte', 540, 1180, k, '#2a1f4a');
+  return s;
+}
+const SCENES = [null, scene1, scene2, scene3, scene4, scene5, scene6, scene7];
+
+// ---------- subtitles ----------
+function subtitles(t) {
+  const words = TIMING.words;
+  // group words of each segment into chunks of <=5 words / <=30 chars
+  if (!TIMING._chunks) {
+    const ch = []; let cur = null;
+    words.forEach(w => {
+      if (!cur || cur.seg !== w.seg || cur.ws.length >= 5 || cur.len + w.w.length > 30) { cur = {seg: w.seg, ws: [], len: 0}; ch.push(cur); }
+      cur.ws.push(w); cur.len += w.w.length + 1;
+    });
+    ch.forEach(c => c.t0 = c.ws[0].t0);
+    ch.forEach((c, i) => { c.t1 = (ch[i + 1] && ch[i + 1].seg === c.seg) ? ch[i + 1].t0 : c.ws[c.ws.length - 1].t1 + .35; });
+    TIMING._chunks = ch;
+  }
+  const c = TIMING._chunks.find(c => t >= c.t0 && t < c.t1);
+  if (!c) return '';
+  // layout into lines of <= 22 chars
+  const lines = [[]]; let len = 0;
+  c.ws.forEach(w => { if (len + w.w.length > 22 && lines[lines.length - 1].length) { lines.push([]); len = 0; } lines[lines.length - 1].push(w); len += w.w.length + 1; });
+  let s = '';
+  const fs = 56, lh = 74, y0 = 250;
+  lines.forEach((ln, li) => {
+    // measure via char estimate for centering
+    const est = ln.reduce((a, w) => a + w.w.length * fs * .56 + fs * .3, 0);
+    let x = 540 - est / 2;
+    ln.forEach(w => {
+      const shown = t >= w.t0, active = t >= w.t0 && t < w.t1 + .05;
+      const ww = w.w.length * fs * .56;
+      if (shown) {
+        const pop = clamp((t - w.t0) / .12);
+        if (w.hl) s += `<rect x="${x - 10}" y="${y0 + li * lh - fs * .85}" width="${ww + 20}" height="${fs * 1.12}" rx="10" fill="#4f7cff" opacity="${.30 * pop}" stroke="#8fb0ff" stroke-width="3"/>`;
+        s += `<text x="${x}" y="${y0 + li * lh}" font-size="${fs}" font-weight="${active || w.hl ? 800 : 500}" fill="#fff" opacity="${active || w.hl ? 1 : .72}" textLength="${ww}" lengthAdjust="spacingAndGlyphs" style="paint-order:stroke" stroke="#00000055" stroke-width="5">${w.w}</text>`;
+      }
+      x += ww + fs * .3;
+    });
+  });
+  return s;
+}
+
+// ---------- master ----------
+function sceneAt(t) {
+  const segs = TIMING.segments; let sc = 1;
+  for (const s of segs) if (t >= s.t0 - .35) sc = s.scene;
+  return sc;
+}
+window.render = function (t) {
+  const sc = sceneAt(t);
+  // scene start time (for transition dip)
+  const first = TIMING.segments.find(s => s.scene === sc).t0 - .35;
+  const dip = clamp(1 - (t - first) / .3);
+  let body = DEFS + SCENES[sc](t);
+  body += `<rect width="${W}" height="${H}" fill="url(#vig)"/>`;
+  body += `<rect width="${W}" height="420" fill="#000" opacity=".18"/>`;
+  body += subtitles(t);
+  if (sc > 1 && dip > 0) body += `<rect width="${W}" height="${H}" fill="#05030f" opacity="${dip * .9}"/>`;
+  const fadeOut = clamp((t - (TIMING.duration - .6)) / .6);
+  if (fadeOut > 0) body += `<rect width="${W}" height="${H}" fill="#000" opacity="${fadeOut}"/>`;
+  svg.innerHTML = body;
+};
+window.setTiming = function (j) { TIMING = j; };
+</script>
+</body></html>
