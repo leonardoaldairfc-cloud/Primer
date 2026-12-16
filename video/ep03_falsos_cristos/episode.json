@@ -1,0 +1,17 @@
+{
+ "music": {"prog": [[50,53,57],[46,50,53],[43,46,50],[45,49,52]]},
+ "rain_scenes": [],
+ "cues": [
+  [1, null, 0.1, "thunder"], [1, "muchos", 0, "whoosh"], [1, "Cristo.", 0, "boom"],
+  [2, "prueba,", 0, "ding"], [2, "engañen.", 0, "boom"],
+  [3, "1665:", 0, "boom"], [3, "Miles", 0, "whoosh"],
+  [4, "después,", 0, "ding"], [4, "religión.", 0, "boom"],
+  [5, "Miami,", 0, "whoosh"], [5, "666.", 0, "boom"],
+  [6, "2013.", 0, "boom"],
+  [7, "vayas.", 0, "ding"], [7, "creas.", 0, "ding"],
+  [8, "relámpago", 0, "thunder"], [8, "venida.", 0, "boom"],
+  [9, "mundo.", 0, "ding"],
+  [10, "oscurecerá,", 0, "boom"], [10, "luna", 0, "whoosh"], [10, "estrellas", 0, "thunder"],
+  [11, "respuesta.", 0, "ding"], [11, "parte", 0, "ding"]
+ ]
+}
